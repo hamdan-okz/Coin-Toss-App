@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coin Toss App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1d2b64, #f8cdda);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        img {
+            width: 150px;
+            height: 150px;
+            margin: 20px 0;
+            transition: transform 1s ease-in-out;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            background: #ff9800;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Animation class */
+        .spin {
+            transform: rotateY(720deg);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🪙 Coin Toss</h1>
+
+        <img id="coin" src="head_coin.png" alt="Coin">
+
+        <br>
+        <button onclick="tossCoin()">Toss Coin</button>
+    </div>
+
+    <script>
+        function tossCoin() {
+            const coin = document.getElementById("coin");
+
+            // Add spin animation
+            coin.classList.add("spin");
+
+            // Remove animation after it finishes
+            setTimeout(() => {
+                coin.classList.remove("spin");
+
+                const random = Math.random();
+                if (random < 0.5) {
+                    coin.src = "head_coin.png";
+                } else {
+                    coin.src = "tail_coin.png";
+                }
+            }, 1000); // matches transition duration
+        }
+    </script>
+
+</body>
+</html>
